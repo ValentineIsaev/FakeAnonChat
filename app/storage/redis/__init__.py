@@ -1,1 +1,1 @@
-from .redis import redis_storage
+from .core import redis_storage

@@ -1,14 +1,16 @@
 from aiogram.dispatcher.router import Router
-from aiogram.filters import Command, StateFilter, or_f, CommandStart, CommandObject
+from aiogram.filters import StateFilter, CommandStart, CommandObject
 from aiogram.types import Message, CallbackQuery
 from aiogram.fsm.context import FSMContext
 
-from .fsm import UserStates, AdminStates, FSMKeys
+from .fsm import UserStates, AdminStates
 from .msgs import (WAIT_MSG, ENTER_MSG, SUCCESSFUL_SEND_ANSWER, GET_ANSWER_MSG_TEXT, REPLY_BUTTON_TEXT,
                    TEXT_MESSAGE_RELPY, SEND_MSG, SUCCESSFUL_SEND_REPLY, GET_REPLY_TEXT, KEYBOARD_REPLY)
 
+from app.constants.fsm_keys import FSMKeys
+
 from app.types.utils import MessageSetting, InlineButtonSetting, ParseModes
-from app.types.managers import ChatManager
+from app.types.managers import AdminManager
 
 from app.utils.message_utils import send_msg, get_callback_inline_keyboard
 from app.utils.filters import CallbackFilter
@@ -32,7 +34,7 @@ async def callback_handler(cb: CallbackQuery, state: FSMContext):
     await enter_answer(cb.message, state)
 
 @router.message(StateFilter(UserStates.enter_answer))
-async def processing_enter_answer(msg: Message, state: FSMContext, chat_manager: ChatManager):
+async def processing_enter_answer(msg: Message, state: FSMContext, chat_manager: AdminManager):
     await send_msg(msg.bot, SUCCESSFUL_SEND_ANSWER, msg.chat.id)
     await send_msg(msg.bot, WAIT_MSG, msg.chat.id)
     await state.set_state(UserStates.wait_reply)

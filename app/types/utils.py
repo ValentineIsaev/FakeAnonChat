@@ -1,1 +1,1 @@
-from app.utils.message_utils.config_obj import (CallbackSetting, MessageSetting, InlineButtonSetting, ParseModes)
+from app.utils.message_utils.config_obj import (MessageSetting, InlineButtonSetting, ParseModes)

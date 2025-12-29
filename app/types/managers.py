@@ -1,1 +1,1 @@
-from app.managers import SettingManager, ChatManager
+from app.managers import PasswordManager, AdminManager

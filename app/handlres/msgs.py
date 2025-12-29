@@ -1,5 +1,5 @@
 from app.utils.message_utils import get_callback_inline_keyboard
-from app.types.utils import MessageSetting, CallbackSetting, InlineButtonSetting, ParseModes
+from app.types.utils import MessageSetting, InlineButtonSetting, ParseModes
 
 WAIT_MSG = MessageSetting(
     text='🔗 *Вот твоя личная ссылка*\\:\n\n'

@@ -1,2 +1,3 @@
-from .middlwares import DIMiddleware
-from .set_di import set_chat_manager, set_setting_manager
+from .middlwares import DIMiddleware, DBSessionMiddleWare
+from .set_di import set_admin_manager, set_password_manager, set_db_session
+from .keys import DependInjectionKeys

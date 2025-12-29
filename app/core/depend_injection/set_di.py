@@ -1,12 +1,19 @@
-from app.managers import ChatManager, SettingManager
+from app.managers import AdminManager, PasswordManager
+from app.storage.sqlite.core import SessionLocal
+
+from .keys import DependInjectionKeys
+
+async def set_db_session(data: dict):
+    async with SessionLocal() as session:
+        return session
 
 
-def set_chat_manager(data: dict):
-    db_session = data.get('db_session')
+async def set_admin_manager(data: dict):
+    db_session = data.get(DependInjectionKeys.DB_SESSION.value)
 
-    return ChatManager(db_session)
+    return AdminManager(db_session)
 
-def set_setting_manager(data: dict):
-    db_session = data.get('db_session')
+async def set_password_manager(data: dict):
+    db_session = data.get(DependInjectionKeys.DB_SESSION.value)
 
-    return SettingManager(db_session)
+    return PasswordManager(db_session)

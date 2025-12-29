@@ -12,32 +12,6 @@ class InlineButtonSetting:
     url: str = None
 
 
-@dataclass
-class CallbackSetting:
-    _CALLBACK_STRUCTURE = r'^[^:]+/[^:]+/[^:]+$'
-
-    scope: str
-    subscope: str | None = None
-    action: str | None = None
-
-    def __str__(self):
-        return self.callback
-
-    @property
-    def callback(self):
-        return f'{self.scope}/{self.subscope}/{self.action}'
-
-    @staticmethod
-    def decode_callback(callback: str) -> tuple[str, str, str]:
-        if re.search(CallbackSetting._CALLBACK_STRUCTURE, callback):
-            return callback.split('/')
-        raise ValueError(f'This is not a callback: {callback}')
-
-    @staticmethod
-    def encode_callback(scope: str, subscope: str, action: str) -> str:
-        return f'{scope}/{subscope}/{action}'
-
-
 class ParseModes(Enum):
     MARKDOWN_V2 = 'MarkdownV2'
 
