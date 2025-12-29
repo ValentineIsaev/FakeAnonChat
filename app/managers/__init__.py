@@ -1,2 +1,2 @@
-from .chat_manager import AdminManager
-from .setting_manager import PasswordManager
+from .admin_manager import AdminManager
+from .password_manager import PasswordManager

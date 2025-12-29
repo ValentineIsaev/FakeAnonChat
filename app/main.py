@@ -2,7 +2,7 @@ import asyncio
 
 
 from app.core import init_bot
-from app.handlres import router
+from app.handlers import router
 
 
 async def main():
